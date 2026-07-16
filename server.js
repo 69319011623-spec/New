@@ -1,123 +1,102 @@
-const http = require('http');
+ margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
 
-const port = process.env.PORT || 3000;
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1f1f1f,#3b3b3b,#5a5a5a);
+}
 
-const server = http.createServer((req, res) => {
+.card{
+    width:450px;
+    padding:45px;
+    border-radius:22px;
+    background:rgba(35,35,35,.95);
+    border:2px solid #d4af37;
+    text-align:center;
+    box-shadow:0 0 30px rgba(212,175,55,.35);
+    animation:fadeIn .8s ease;
+}
 
-    res.statusCode = 200;
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
 
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+.icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
 
-    res.end(`
-    <!DOCTYPE html>
-    <html lang="th">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+h1{
+    color:#d4af37;
+    font-size:32px;
+    margin-bottom:10px;
+}
 
-        <title>My First Web Server</title>
+.subtitle{
+    color:#cfcfcf;
+    margin-bottom:25px;
+}
 
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: "Arial", sans-serif;
-            }
+.student{
+    color:white;
+    line-height:1.8;
+    padding:20px;
+    border-radius:15px;
+    background:#2d2d2d;
+    border:1px solid #555;
+}
 
-            body {
-                height: 100vh;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                background: linear-gradient(
-                    135deg,
-                    #667eea,
-                    #764ba2
-                );
-            }
+.status{
+    margin-top:25px;
+    background:#d4af37;
+    color:#222;
+    font-weight:bold;
+    padding:12px;
+    border-radius:30px;
+}
 
-            .card {
-                background: white;
-                width: 450px;
-                padding: 40px;
-                border-radius: 20px;
-                text-align: center;
-                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            }
+footer{
+    margin-top:25px;
+    color:#bfbfbf;
+    font-size:14px;
+}
 
-            .icon {
-                font-size: 60px;
-                margin-bottom: 20px;
-            }
+และเปลี่ยนส่วน <body> เป็น
 
-            h1 {
-                color: #333;
-                margin-bottom: 15px;
-                font-size: 28px;
-            }
+<div class="card">
 
-            .student {
-                color: #555;
-                font-size: 18px;
-                margin-bottom: 20px;
-            }
+    <div class="icon">👑</div>
 
-            .status {
-                background: #d4edda;
-                color: #155724;
-                padding: 12px;
-                border-radius: 10px;
-                font-weight: bold;
-            }
+    <h1>My First Web Server</h1>
 
-            footer {
-                margin-top: 25px;
-                font-size: 14px;
-                color: #777;
-            }
+    <p class="subtitle">
+        Node.js HTTP Server
+    </p>
 
-        </style>
+    <div class="student">
+        <strong>👨‍🎓 นายกลทีบ์ ศรีบุญเรือง</strong><br>
+        รหัสนักศึกษา : <strong>69319011623</strong>
+    </div>
 
-    </head>
+    <div class="status">
+        ✔ SERVER ONLINE
+    </div>
 
-    <body>
+    <footer>
+        Made with Node.js • Railway Deployment
+    </footer>
 
-        <div class="card">
-
-            <div class="icon">
-                🌐
-            </div>
-
-            <h1>
-            Web Server ของผม
-            </h1>
-
-            <p class="student">
-            นายกลทีบ์ ศรีบุญเรือง<br>
-            รหัสนักศึกษา 69319011623
-            </p>
-
-
-            <div class="status">
-            ✅ Server ทำงานปกติบน Railway
-            </div>
-
-
-            <footer>
-            Node.js HTTP Server | My First Project
-            </footer>
-
-        </div>
-
-    </body>
-    </html>
-    `);
-});
-
-
-server.listen(port, () => {
-    console.log(
-        `Server is running! เปิดใช้งานที่ Port: ${port}`
-    );
-});
+</div>
