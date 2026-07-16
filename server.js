@@ -1,23 +1,123 @@
-// 1. เรียกใชงาน Module ที่ชื่อวา 'http' ซึ่งเปนระบบพื้นฐานของ Node.js สําหรับทําเซิรฟ เวอร
- const http = require('http');
+const http = require('http');
 
- // 2. กําหนดชองทาง (Port) ที่เซิรฟเวอรจะใชสื่อสาร โดยใหใชของที่ Cloud กําหนดมา(process.env.PORT) ถาไมมีใหใช 3000
- const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3000;
 
- // 3. สรางเครื่องแมขาย (Server) ที่คอยรับคําขอ (req) และตอบกลับ (res)
- const server = http.createServer((req, res) => {
+const server = http.createServer((req, res) => {
 
- // 3.1 ตั้งรหัสสถานะ 200 หมายถึง "ทํางานสําเร็จ (OK)"
- res.statusCode = 200;
+    res.statusCode = 200;
 
- // 3.2 บอกเบราวเซอรของผูใชวา สิ่งที่สงกลับไปคือไฟลขอความแบบ HTML และรองรับภาษาไทย (utf-8)
- res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
-// 3.3 สงขอมูลหนาเว็บกลับไปหาผูใช (*** ใหนักศึกษาแกชื่อ-นามสกุลตรงนี้ **)
-res.end('<h1>สวัสดีครับ! นี่คือ Web Server ของ นายกลทีบ์ ศรีบุญเรือง รหัสนักศึกษา 69319011623 </h1><p>เครื่องแม่ข่ายทํางานปกติบนระบบ Railway แล้วครับผม!</p>');
- });
+    res.end(`
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- // 4. สั่งใหเซิรฟเวอรเริ่มตนเปดรับฟงการเชื่อมตอตาม Port ที่กําหนดไว
- server.listen(port, () => {
- console.log(`Server is running! เครื่องแม่ข่ายเปิดทํางานแล้วที่ช่องทาง: ${port}`);
- });
+        <title>My First Web Server</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Arial", sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+            }
+
+            .card {
+                background: white;
+                width: 450px;
+                padding: 40px;
+                border-radius: 20px;
+                text-align: center;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            }
+
+            .icon {
+                font-size: 60px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                color: #333;
+                margin-bottom: 15px;
+                font-size: 28px;
+            }
+
+            .student {
+                color: #555;
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .status {
+                background: #d4edda;
+                color: #155724;
+                padding: 12px;
+                border-radius: 10px;
+                font-weight: bold;
+            }
+
+            footer {
+                margin-top: 25px;
+                font-size: 14px;
+                color: #777;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="card">
+
+            <div class="icon">
+                🌐
+            </div>
+
+            <h1>
+            Web Server ของผม
+            </h1>
+
+            <p class="student">
+            นายกลทีบ์ ศรีบุญเรือง<br>
+            รหัสนักศึกษา 69319011623
+            </p>
+
+
+            <div class="status">
+            ✅ Server ทำงานปกติบน Railway
+            </div>
+
+
+            <footer>
+            Node.js HTTP Server | My First Project
+            </footer>
+
+        </div>
+
+    </body>
+    </html>
+    `);
+});
+
+
+server.listen(port, () => {
+    console.log(
+        `Server is running! เปิดใช้งานที่ Port: ${port}`
+    );
+});
