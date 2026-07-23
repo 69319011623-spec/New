@@ -1,158 +1,124 @@
+
 const http = require('http');
 
 const port = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
 
-    res.writeHead(200, {
-        'Content-Type': 'text/html; charset=utf-8'
-    });
+    res.statusCode = 200;
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
     res.end(`
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My First Web Server</title>
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+        <title>My First Web Server</title>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Segoe UI",sans-serif;
-}
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Arial", sans-serif;
+            }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#4facfe,#00f2fe,#667eea);
-    background-size:300% 300%;
-    animation:bgMove 8s ease infinite;
-}
+            body {
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+            }
 
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
+            .card {
+                background: white;
+                width: 450px;
+                padding: 40px;
+                border-radius: 20px;
+                text-align: center;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            }
 
-.card{
-    width:430px;
-    padding:40px;
-    border-radius:25px;
-    background:rgba(255,255,255,.18);
-    backdrop-filter:blur(15px);
-    -webkit-backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,.3);
-    text-align:center;
-    color:white;
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
-    animation:fadeUp 1s ease;
-}
+            .icon {
+                font-size: 60px;
+                margin-bottom: 20px;
+            }
 
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
+            h1 {
+                color: #333;
+                margin-bottom: 15px;
+                font-size: 28px;
+            }
 
-.icon{
-    font-size:70px;
-    margin-bottom:20px;
-}
+            .student {
+                color: #555;
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
 
-h1{
-    font-size:30px;
-    margin-bottom:10px;
-}
+            .status {
+                background: #d4edda;
+                color: #155724;
+                padding: 12px;
+                border-radius: 10px;
+                font-weight: bold;
+            }
 
-.subtitle{
-    opacity:.9;
-    margin-bottom:25px;
-}
+            footer {
+                margin-top: 25px;
+                font-size: 14px;
+                color: #777;
+            }
 
-.student{
-    background:rgba(255,255,255,.15);
-    padding:18px;
-    border-radius:15px;
-    margin-bottom:20px;
-    line-height:1.8;
-    font-size:18px;
-}
+        </style>
 
-.status{
-    display:inline-block;
-    padding:12px 22px;
-    border-radius:50px;
-    background:#28a745;
-    color:white;
-    font-weight:bold;
-    box-shadow:0 8px 20px rgba(40,167,69,.4);
-    margin-bottom:20px;
-}
+    </head>
 
-footer{
-    font-size:14px;
-    opacity:.8;
-    margin-top:15px;
-}
+    <body>
 
-.time{
-    margin-top:20px;
-    font-size:15px;
-    opacity:.9;
-}
+        <div class="card">
 
-</style>
+            <div class="icon">
+                🌐
+            </div>
 
-</head>
+            <h1>
+            Web Server ของผม
+            </h1>
 
-<body>
+            <p class="student">
+            นายกลทีบ์ ศรีบุญเรือง<br>
+            รหัสนักศึกษา 69319011623
+            </p>
 
-<div class="card">
 
-<div class="icon">🚀</div>
+            <div class="status">
+            ✅ Server ทำงานปกติบน Railway
+            </div>
 
-<h1>My First Web Server</h1>
 
-<p class="subtitle">
-Node.js HTTP Server
-</p>
+            <footer>
+            Node.js HTTP Server | My First Project
+            </footer>
 
-<div class="student">
-<b>👨‍🎓 นายกลทีบ์ ศรีบุญเรือง</b><br>
-รหัสนักศึกษา : <b>69319011623</b>
-</div>
+        </div>
 
-<div class="status">
-✅ Server Online
-</div>
-
-<div class="time">
-📅 ${new Date().toLocaleString('th-TH')}
-</div>
-
-<footer>
-Made with ❤️ using Node.js | Deploy on Railway
-</footer>
-
-</div>
-
-</body>
-</html>
-`);
+    </body>
+    </html>
+    `);
 });
 
+
 server.listen(port, () => {
-    console.log(\`🚀 Server is running at Port: \${port}\`);
+    console.log(
+        `Server is running! เปิดใช้งานที่ Port: ${port}`
+    );
 });
