@@ -1,14 +1,3 @@
-res.end(`
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<title>Student Database</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-<style>
-
 *{
     margin:0;
     padding:0;
@@ -17,260 +6,110 @@ res.end(`
 }
 
 body{
-
-    background:
-    linear-gradient(135deg,#4facfe,#00f2fe);
-
+    background:#f1f5f9;
     min-height:100vh;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
     padding:40px;
-
 }
 
+/* กล่องหลัก */
 .container{
-
-    width:1000px;
-
-    background:rgba(255,255,255,.15);
-
-    backdrop-filter:blur(18px);
-
-    border-radius:25px;
-
+    width:1100px;
+    margin:auto;
+    background:#fff;
+    border-radius:20px;
     overflow:hidden;
-
-    box-shadow:0 20px 60px rgba(0,0,0,.25);
-
-    border:1px solid rgba(255,255,255,.3);
-
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
 }
 
+/* Header */
 .header{
-
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:#fff;
     padding:35px;
-
-    color:white;
-
     text-align:center;
-
 }
 
 .header h1{
-
-    font-size:42px;
-
+    font-size:40px;
+    margin-bottom:8px;
 }
 
 .header p{
-
     opacity:.9;
-
-    margin-top:10px;
-
+    font-size:16px;
 }
 
+/* ส่วนบน */
 .top{
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
-
-    padding:20px 35px;
-
+    padding:25px 30px;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
-.search{
-
-    width:320px;
-
-}
-
-.search input{
-
-    width:100%;
-
-    padding:12px;
-
-    border:none;
-
-    outline:none;
-
-    border-radius:30px;
-
-    padding-left:20px;
-
-    font-size:15px;
-
-}
-
+/* การ์ด */
 .total{
-
-    color:white;
-
+    background:#2563eb;
+    color:#fff;
+    padding:15px 25px;
+    border-radius:15px;
     font-size:18px;
-
-    font-weight:bold;
-
+    box-shadow:0 8px 20px rgba(37,99,235,.3);
 }
 
+/* ค้นหา */
+.search input{
+    width:320px;
+    padding:14px 20px;
+    border:2px solid #dbeafe;
+    border-radius:50px;
+    font-size:15px;
+    transition:.3s;
+}
+
+.search input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+    outline:none;
+}
+
+/* ตาราง */
 table{
-
     width:100%;
-
     border-collapse:collapse;
-
-    background:white;
-
 }
 
 th{
-
-    background:#0d6efd;
-
-    color:white;
-
+    background:#2563eb;
+    color:#fff;
     padding:18px;
-
-    font-size:17px;
-
+    font-size:16px;
 }
 
 td{
-
-    padding:18px;
-
+    padding:16px;
     text-align:center;
-
+    border-bottom:1px solid #eee;
 }
 
-tr{
-
-    transition:.25s;
-
+tbody tr{
+    transition:.3s;
 }
 
-tr:nth-child(even){
-
-    background:#f8fbff;
-
+tbody tr:nth-child(even){
+    background:#f8fafc;
 }
 
-tr:hover{
-
+tbody tr:hover{
     background:#dbeafe;
-
-    transform:scale(1.01);
-
 }
 
+/* Footer */
 .footer{
-
-    padding:18px;
-
+    background:#f8fafc;
+    color:#666;
     text-align:center;
-
-    color:white;
-
+    padding:18px;
 }
-
-</style>
-
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="header">
-
-<h1>🎓 ระบบฐานข้อมูลนักศึกษา</h1>
-
-<p>Student Management System</p>
-
-</div>
-
-<div class="top">
-
-<div class="total">
-👨‍🎓 จำนวนนักศึกษา ${result.rows.length} คน
-</div>
-
-<div class="search">
-
-<input type="text" id="search" placeholder="🔍 ค้นหานักศึกษา...">
-
-</div>
-
-</div>
-
-<table id="studentTable">
-
-<thead>
-
-<tr>
-
-<th>ลำดับ</th>
-
-<th>รหัสนักศึกษา</th>
-
-<th>ชื่อ-นามสกุล</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-${
-result.rows.map((row,index)=>`
-<tr>
-<td>${index+1}</td>
-<td>${row.student_id}</td>
-<td>${row.student_name}</td>
-</tr>
-`).join('')
-}
-
-</tbody>
-
-</table>
-
-<div class="footer">
-
-© 2026 Student Database System
-
-</div>
-
-</div>
-
-<script>
-
-const search=document.getElementById("search");
-
-search.addEventListener("keyup",function(){
-
-const filter=this.value.toLowerCase();
-
-const rows=document.querySelectorAll("#studentTable tbody tr");
-
-rows.forEach(row=>{
-
-const text=row.innerText.toLowerCase();
-
-row.style.display=text.includes(filter)?"":"none";
-
-});
-
-});
-
-</script>
-
-</body>
-</html>
-`);
