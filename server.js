@@ -1,81 +1,80 @@
+// สร้างหน้าเว็บ
+let html = `
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบฐานข้อมูลนักศึกษา</title>
+
+<style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Kanit',sans-serif;
+    font-family:'Segoe UI',Tahoma,sans-serif;
 }
 
 body{
-    background:#f1f5f9;
+    background:linear-gradient(135deg,#0f172a,#1d4ed8);
     min-height:100vh;
     padding:40px;
 }
 
-/* กล่องหลัก */
 .container{
-    width:1100px;
+    max-width:1100px;
     margin:auto;
-    background:#fff;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 15px 40px rgba(0,0,0,.12);
 }
 
-/* Header */
 .header{
-    background:linear-gradient(135deg,#1e3a8a,#2563eb);
-    color:#fff;
-    padding:35px;
-    text-align:center;
-}
-
-.header h1{
-    font-size:40px;
-    margin-bottom:8px;
-}
-
-.header p{
-    opacity:.9;
-    font-size:16px;
-}
-
-/* ส่วนบน */
-.top{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    color:white;
+    border-radius:20px;
+    padding:30px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:25px 30px;
-    flex-wrap:wrap;
-    gap:15px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
 }
 
-/* การ์ด */
-.total{
-    background:#2563eb;
-    color:#fff;
-    padding:15px 25px;
-    border-radius:15px;
-    font-size:18px;
-    box-shadow:0 8px 20px rgba(37,99,235,.3);
+.header h1{
+    font-size:34px;
 }
 
-/* ค้นหา */
-.search input{
-    width:320px;
-    padding:14px 20px;
-    border:2px solid #dbeafe;
-    border-radius:50px;
-    font-size:15px;
-    transition:.3s;
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:25px;
 }
 
-.search input:focus{
-    border-color:#2563eb;
-    box-shadow:0 0 10px rgba(37,99,235,.2);
-    outline:none;
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
 }
 
-/* ตาราง */
+.card h2{
+    font-size:34px;
+    color:#2563eb;
+}
+
+.card p{
+    color:#666;
+    margin-top:8px;
+}
+
+.table-box{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
 table{
     width:100%;
     border-collapse:collapse;
@@ -83,9 +82,8 @@ table{
 
 th{
     background:#2563eb;
-    color:#fff;
+    color:white;
     padding:18px;
-    font-size:16px;
 }
 
 td{
@@ -94,22 +92,117 @@ td{
     border-bottom:1px solid #eee;
 }
 
-tbody tr{
-    transition:.3s;
-}
-
 tbody tr:nth-child(even){
     background:#f8fafc;
 }
 
 tbody tr:hover{
     background:#dbeafe;
+    transition:.3s;
 }
 
-/* Footer */
 .footer{
-    background:#f8fafc;
-    color:#666;
+    margin-top:20px;
     text-align:center;
-    padding:18px;
+    color:white;
+    opacity:.9;
 }
+
+@media(max-width:768px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.header{
+flex-direction:column;
+text-align:center;
+gap:10px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div>
+<h1>🎓 ระบบฐานข้อมูลนักศึกษา</h1>
+<p>Student Database Management System</p>
+</div>
+
+<div>
+📅 ${new Date().toLocaleDateString('th-TH')}
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>${result.rows.length}</h2>
+<p>นักศึกษาทั้งหมด</p>
+</div>
+
+<div class="card">
+<h2>PostgreSQL</h2>
+<p>Database</p>
+</div>
+
+<div class="card">
+<h2>Online</h2>
+<p>Server Status</p>
+</div>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>ลำดับ</th>
+<th>รหัสนักศึกษา</th>
+<th>ชื่อ-นามสกุล</th>
+</tr>
+</thead>
+
+<tbody>
+`;
+
+result.rows.forEach((row,index)=>{
+
+html+=`
+<tr>
+<td>${index+1}</td>
+<td>${row.student_id}</td>
+<td>${row.student_name}</td>
+</tr>
+`;
+
+});
+
+html+=`
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+© 2026 Student Database System
+</div>
+
+</div>
+
+</body>
+</html>
+`;
+
+res.end(html);
